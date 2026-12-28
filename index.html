@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lara & Samz — Um pedido especial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b1a1f;
+    --rose:#b8334f;
+    --rose-soft:#e8a4b4;
+    --rose-mist:#f7e3e8;
+    --cream:#fdf6f3;
+    --gold:#c9a26b;
+    --shadow: 0 30px 80px -20px rgba(120, 30, 55, .35);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  html,body{height:100%;}
+
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse at 20% 0%, #fff2f5 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 100%, #fbe4ea 0%, transparent 60%),
+      linear-gradient(160deg, #fdf6f3 0%, #f9e6ea 100%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.3 0 0 0 0 0.4 0 0 0 0.035 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    pointer-events:none;
+    z-index:0;
+    opacity:.9;
+  }
+
+  .ambient{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .ambient i{
+    position:absolute;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(184,51,79,.55), transparent 70%);
+    animation: float 16s ease-in-out infinite;
+    opacity:.7;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) scale(1);opacity:.35;}
+    50%{transform:translateY(-40px) scale(1.5);opacity:.85;}
+  }
+
+  .card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:640px;
+    background:
+      linear-gradient(#ffffff, #fffafb) padding-box,
+      linear-gradient(135deg, #f3d3db, #f7e9d9) border-box;
+    border:1px solid transparent;
+    border-radius:8px;
+    padding:64px 56px 52px;
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.7) inset;
+    text-align:center;
+    animation: rise .9s cubic-bezier(.16,.84,.44,1) both;
+    overflow:hidden;
+  }
+  @keyframes rise{
+    from{opacity:0; transform: translateY(28px) scale(.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .monogram{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1rem;
+    letter-spacing:.5em;
+    color:var(--rose);
+    text-transform:uppercase;
+    margin-bottom:6px;
+    padding-left:.5em;
+    opacity:.9;
+  }
+  .divider{
+    display:flex; align-items:center; justify-content:center;
+    gap:14px;
+    margin:22px auto 30px;
+    max-width:220px;
+  }
+  .divider span{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--rose-soft), transparent);}
+  .divider svg{width:14px;height:14px;color:var(--rose-soft);}
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
+    font-size:clamp(1.7rem, 4.2vw, 2.5rem);
+    line-height:1.15;
+    color:var(--ink);
+    letter-spacing:-.01em;
+    margin-bottom:8px;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--rose);
+    font-weight:500;
+  }
+  .lead{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:#7a5560;
+    margin-bottom:14px;
+    font-weight:300;
+    line-height:1.6;
+  }
+
+  /* ===== NOVO: botão "Ler mais" + carta ===== */
+  .read-more-wrap{
+    margin: 0 auto 34px;
+    max-width: 480px;
+  }
+
+  .btn-read{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    font-family:'Inter', sans-serif;
+    font-size:.72rem;
+    font-weight:500;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--rose);
+    padding:8px 4px;
+    position:relative;
+    transition: color .3s;
+  }
+  .btn-read::after{
+    content:"";
+    position:absolute;
+    left:4px; right:4px; bottom:2px;
+    height:1px;
+    background: var(--rose-soft);
+    transform: scaleX(.4);
+    transform-origin:center;
+    transition: transform .5s cubic-bezier(.16,.84,.44,1), background .3s;
+  }
+  .btn-read:hover{ color:#8f2339; }
+  .btn-read:hover::after{ transform: scaleX(1); background: var(--rose); }
+
+  .btn-read .chev{
+    width:12px; height:12px;
+    transition: transform .5s cubic-bezier(.16,.84,.44,1);
+    color: currentColor;
+  }
+  .btn-read[aria-expanded="true"] .chev{
+    transform: rotate(180deg);
+  }
+
+  .letter{
+    display:grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .7s cubic-bezier(.16,.84,.44,1);
+    text-align:left;
+  }
+  .letter.open{
+    grid-template-rows: 1fr;
+  }
+  .letter-inner{
+    overflow:hidden;
+    min-height:0;
+  }
+  .letter-paper{
+    margin: 18px 6px 0;
+    padding: 30px 32px 26px;
+    background:
+      linear-gradient(#fffdfb, #fff9f5) padding-box,
+      linear-gradient(135deg, #f4d9e0, #f2e6d6) border-box;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    box-shadow: 0 18px 40px -22px rgba(120,30,55,.35);
+    position:relative;
+    opacity:0;
+    transform: translateY(-8px);
+    transition: opacity .5s ease .1s, transform .5s ease .1s;
+  }
+  .letter.open .letter-paper{
+    opacity:1;
+    transform: translateY(0);
+  }
+  /* selo/ornamento no canto da carta */
+  .letter-paper::before{
+    content:"❦";
+    position:absolute;
+    top:14px; right:18px;
+    font-size:.9rem;
+    color:var(--rose-soft);
+    opacity:.7;
+  }
+  .letter-paper p{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.12rem;
+    line-height:1.75;
+    color:#4a2e37;
+    font-weight:400;
+    letter-spacing:.005em;
+  }
+  .letter-paper p + p{
+    margin-top:14px;
+  }
+  .letter-paper .sign{
+    margin-top:18px;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--rose);
+    text-align:right;
+    font-weight:500;
+  }
+  /* ===== fim do bloco novo ===== */
+
+  .question{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.5rem, 3.6vw, 2rem);
+    font-weight:500;
+    color:var(--ink);
+    line-height:1.35;
+    margin-bottom:38px;
+    letter-spacing:.005em;
+  }
+  .question .name{
+    font-style:italic;
+    color:var(--rose);
+    position:relative;
+    white-space:nowrap;
+  }
+  .question .name::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-4px; height:6px;
+    background:linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+    border-radius:6px;
+    opacity:.6;
+  }
+
+  .actions{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:34px;
+    position:relative;
+    min-height:66px;
+  }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-size:.95rem;
+    font-weight:500;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:18px 40px;
+    border-radius:2px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition: all .35s cubic-bezier(.16,.84,.44,1);
+    position:relative;
+    overflow:hidden;
+    min-width:170px;
+  }
+  .btn-yes{
+    background: var(--rose);
+    color:#fff;
+    box-shadow: 0 14px 30px -10px rgba(184,51,79,.6);
+  }
+  .btn-yes::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    transform:translateX(-120%);
+    transition:transform .8s ease;
+  }
+  .btn-yes:hover{ transform:translateY(-2px); box-shadow:0 20px 40px -12px rgba(184,51,79,.75); }
+  .btn-yes:hover::after{ transform:translateX(120%); }
+
+  .btn-no{
+    background:transparent;
+    color:#8a6b74;
+    border:1px solid #e4c6cf;
+    min-width:130px;
+    padding:18px 30px;
+  }
+  .btn-no:hover{
+    border-color:var(--rose-soft);
+    color:var(--rose);
+    background:#fff5f7;
+  }
+  .btn-no.runaway{
+    position:absolute;
+    transition: left .45s cubic-bezier(.34,1.56,.64,1),
+                top  .45s cubic-bezier(.34,1.56,.64,1),
+                opacity .3s;
+    z-index:5;
+  }
+
+  .response{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:#8a6b74;
+    min-height:32px;
+    transition:color .4s, opacity .4s;
+    line-height:1.5;
+    padding:0 10px;
+  }
+  .response.active{ color:var(--rose); }
+
+  .signature{
+    margin-top:44px;
+    padding-top:26px;
+    border-top:1px solid #f0dbe1;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:#b08a95;
+    letter-spacing:.02em;
+  }
+  .signature .heart{
+    color:var(--rose);
+    font-style:normal;
+    display:inline-block;
+    animation:beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    20%{transform:scale(1.25);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.18);}
+  }
+
+  .card.celebrate{
+    background:
+      linear-gradient(#fffafb, #fff5f7) padding-box,
+      linear-gradient(135deg, var(--rose), var(--gold)) border-box;
+  }
+  .card.celebrate .question .name::after{
+    height:10px; opacity:1;
+  }
+
+  .petal{
+    position:fixed;
+    top:-30px;
+    font-size:22px;
+    pointer-events:none;
+    z-index:999;
+    animation: fall linear forwards;
+    will-change: transform;
+    user-select:none;
+    filter: drop-shadow(0 4px 6px rgba(184,51,79,.25));
+  }
+  @keyframes fall{
+    0%{ transform: translateY(0) rotate(0) ; opacity:1;}
+    100%{ transform: translateY(110vh) rotate(540deg); opacity:0;}
+  }
+
+  @media (max-width:560px){
+    .card{ padding:46px 26px 38px; border-radius:6px; }
+    .btn{ padding:16px 26px; min-width:140px; font-size:.85rem; }
+    .btn-no{ min-width:110px; }
+    .actions{ gap:10px; min-height:60px;}
+    .signature{ margin-top:34px; padding-top:20px; }
+    .letter-paper{ padding:24px 22px 20px; }
+    .letter-paper p{ font-size:1.05rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <main class="card" id="card" role="main">
+    <div class="monogram">L &nbsp;·&nbsp; S</div>
+    <div class="divider" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span></span>
+    </div>
+
+    <h1>Para a <em>Lara</em>,<br>de quem nunca deixou de pensar em você.</h1>
+
+    <p class="lead">Samz escreveu estas linhas — leia com calma.</p>
+
+    <!-- ===== NOVO: Ler mais + carta ===== -->
+    <div class="read-more-wrap">
+      <button class="btn-read" id="btnRead" type="button" aria-expanded="false" aria-controls="letter">
+        <span id="btnReadLabel">Ler mais</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="letter" id="letter" aria-hidden="true">
+        <div class="letter-inner">
+          <div class="letter-paper">
+            <p>Lara, se você chegou até aqui, é porque eu já não consigo mais guardar isso só comigo. Cada conversa, cada risada, cada silêncio confortável entre nós foi me mostrando que você é diferente — do jeito bom, do jeito que a gente reconhece na hora.</p>
+            <p>Não é um pedido apressado. É a conclusão mais sincera de alguém que prestou atenção em você: nos detalhes, no jeito que você fala, na forma como você faz o dia ficar mais leve sem nem perceber. Continuar só admirando de longe já não me parece o certo.</p>
+            <p>Então leia a pergunta abaixo com o coração calmo — e responda do jeito que ele mandar.</p>
+            <p class="sign">— Samz</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ===== fim do bloco novo ===== -->
+
+    <p class="question" id="question">
+      Lara, você quer ser <span class="name">minha namorada</span>?
+    </p>
+
+    <div class="actions" id="actions">
+      <button class="btn btn-yes" id="btnYes" type="button">Sim</button>
+      <button class="btn btn-no"  id="btnNo"  type="button">Não</button>
+    </div>
+
+    <p class="response" id="response" aria-live="polite"></p>
+
+    <div class="signature">
+      Feito com <span class="heart">♥</span> por <strong style="font-style:normal;color:#8a6b74;font-weight:500;">Samz</strong>, para <strong style="font-style:normal;color:#8a6b74;font-weight:500;">Lara</strong>
+    </div>
+  </main>
+
+<script>
+(() => {
+  const btnYes   = document.getElementById('btnYes');
+  const btnNo    = document.getElementById('btnNo');
+  const response = document.getElementById('response');
+  const actions  = document.getElementById('actions');
+  const card     = document.getElementById('card');
+  const question = document.getElementById('question');
+
+  // ===== NOVO: toggle da carta =====
+  const btnRead      = document.getElementById('btnRead');
+  const btnReadLabel = document.getElementById('btnReadLabel');
+  const letter       = document.getElementById('letter');
+
+  btnRead.addEventListener('click', () => {
+    const isOpen = letter.classList.toggle('open');
+    btnRead.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    letter.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    btnReadLabel.textContent = isOpen ? 'Ler menos' : 'Ler mais';
+    if (isOpen) {
+      // rola suavemente para manter a carta visível
+      setTimeout(() => {
+        letter.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      }, 250);
+    }
+  });
+
+  let dodges = 0;
+  const dodgeLines = [
+    'Tem certeza, Lara?',
+    'Pensa com o coração…',
+    'O não parece meio inseguro.',
+    'Ainda dá tempo de mudar de ideia.',
+    'Ele está fugindo — talvez seja um sim disfarçado.',
+    'O destino já decidiu por você.',
+    'Tudo bem, eu espero. Mas o sim está logo ali.',
+    'O não já desistiu de você.'
+  ];
+
+  const rand = (min, max) => Math.random() * (max - min) + min;
+
+  function dodge(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    dodges++;
+
+    response.textContent = dodgeLines[Math.min(dodges - 1, dodgeLines.length - 1)];
+    response.classList.add('active');
+
+    if (!btnNo.classList.contains('runaway')){
+      const r = btnNo.getBoundingClientRect();
+      btnNo.style.width  = r.width + 'px';
+      btnNo.style.height = r.height + 'px';
+      btnNo.classList.add('runaway');
+    }
+
+    const areaRect = actions.getBoundingClientRect();
+    const btnRect  = btnNo.getBoundingClientRect();
+
+    const maxX = Math.max(8, areaRect.width  - btnRect.width  - 8);
+    const maxY = Math.max(8, areaRect.height - btnRect.height - 8);
+
+    const x = rand(8, maxX);
+    const y = rand(-30, Math.min(maxY + 20, 90));
+
+    btnNo.style.left = x + 'px';
+    btnNo.style.top  = y + 'px';
+
+    if (dodges >= 8){
+      btnNo.style.opacity = '0';
+      btnNo.style.pointerEvents = 'none';
+      response.textContent = 'O não desistiu. Só restou o sim.';
+      response.classList.add('active');
+    }
+  }
+
+  btnNo.addEventListener('click', dodge);
+  btnNo.addEventListener('mouseenter', (e)=>{ if (dodges < 8) dodge(e); });
+  btnNo.addEventListener('touchstart', dodge, { passive:false });
+
+  btnYes.addEventListener('click', () => {
+    card.classList.add('celebrate');
+
+    question.innerHTML = 'Ela disse <span class="name">sim</span>.';
+    document.querySelector('h1').innerHTML = 'Lara <em>&</em> Samz';
+    document.querySelector('.lead').textContent = 'A partir de hoje, uma história a dois.';
+
+    response.textContent = 'Você acabou de fazer de Samz a pessoa mais feliz do mundo.';
+    response.classList.add('active');
+
+    btnNo.style.display = 'none';
+    btnYes.textContent = '♥ Para sempre';
+    btnYes.disabled = true;
+    btnYes.style.cursor = 'default';
+    btnYes.style.opacity = '.92';
+
+    burstPetals(48);
+    card.animate(
+      [{transform:'scale(1)'},{transform:'scale(1.012)'},{transform:'scale(1)'}],
+      {duration:600, easing:'cubic-bezier(.16,.84,.44,1)'}
+    );
+  });
+
+  function burstPetals(n){
+    const glyphs = ['❀','✿','❁','♡','♥','✾'];
+    const colors = ['#b8334f','#e8a4b4','#c9a26b','#d9738f','#f2c4cf'];
+    for (let i = 0; i < n; i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.color = colors[Math.floor(Math.random()*colors.length)];
+      p.style.fontSize = rand(14, 30) + 'px';
+      p.style.animationDuration = rand(2.4, 4.6) + 's';
+      p.style.animationDelay = rand(0, .9) + 's';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 5500);
+    }
+  }
+
+  (function ambient(){
+    const host = document.getElementById('ambient');
+    for (let i = 0; i < 22; i++){
+      const dot = document.createElement('i');
+      dot.style.left = Math.random()*100 + 'vw';
+      dot.style.top  = Math.random()*100 + 'vh';
+      dot.style.animationDelay = rand(0, 8) + 's';
+      dot.style.animationDuration = rand(12, 22) + 's';
+      dot.style.width = dot.style.height = rand(3, 8) + 'px';
+      host.appendChild(dot);
+    }
+  })();
+
+  window.addEventListener('resize', () => {
+    if (!btnNo.classList.contains('runaway')) return;
+    const areaRect = actions.getBoundingClientRect();
+    const btnRect  = btnNo.getBoundingClientRect();
+    const maxX = Math.max(8, areaRect.width  - btnRect.width  - 8);
+    const maxY = Math.max(8, areaRect.height - btnRect.height - 8);
+    btnNo.style.left = Math.min(parseFloat(btnNo.style.left)||0, maxX) + 'px';
+    btnNo.style.top  = Math.min(parseFloat(btnNo.style.top) ||0, maxY) + 'px';
+  });
+})();
+</script>
+</body>
+</html>
